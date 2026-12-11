@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.volumen.controller.MainController"
+      spacing="12" prefWidth="1060" prefHeight="640" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <Label text="Academia Volumen — Registro de cursos"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+
+        <VBox spacing="8" prefWidth="330" minWidth="330">
+            <Label text="Datos generales" style="-fx-font-weight: bold;"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="95"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Modalidad" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Código" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCodigo" promptText="AC1024 / EL2055 / BA3012"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="RUT alumno" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtRutAlumno" promptText="12345678-9"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtNombreAlumno" promptText="Nombre completo"
+                           GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Teléfono" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtTelefonoAlumno" promptText="912345678"
+                           GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                <Label text="Nivel" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbNivel" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Duración (min)" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbDuracion" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                <Label text="Estado" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstado" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos de guitarra acústica"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="95"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Estilo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbEstiloAcustica" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Cuerdas" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbCuerdasAcustica" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos de guitarra eléctrica"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="95"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Género" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbGeneroElectrica" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Modalidad" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbModalidadElectrica" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <Label text="Datos de bajo eléctrico"/>
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="95"/>
+                    <ColumnConstraints hgrow="ALWAYS"/>
+                </columnConstraints>
+                <Label text="Técnica" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbTecnicaBajo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Cuerdas" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="cbCuerdasBajo" promptText="Seleccione" maxWidth="Infinity"
+                          GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+            <HBox spacing="8">
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                        prefWidth="135" onAction="#onRegistrar"/>
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+            </HBox>
+        </VBox>
+
+
+        <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="42"/>
+                    <TableColumn fx:id="colTipo" text="Modalidad" prefWidth="130"/>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
+                    <TableColumn fx:id="colAlumno" text="Alumno" prefWidth="150"/>
+                    <TableColumn fx:id="colNivel" text="Nivel" prefWidth="82"/>
+                    <TableColumn fx:id="colDuracion" text="Min." prefWidth="50"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="85"/>
+                    <TableColumn fx:id="colApto" text="Muestra" prefWidth="68"/>
+                    <TableColumn fx:id="colMensualidad" text="Mensualidad" prefWidth="105"/>
+                </columns>
+            </TableView>
+            <HBox spacing="8">
+                <Button text="Editar" onAction="#onEditar"/>
+                <Button text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+</VBox>
